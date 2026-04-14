@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🍑 ARTESANIAS LOVE PUSSY</title>
+    <style>
+    /* ========== RESET Y CONFIGURACIÓN BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:linear-gradient(135deg, #DC143C, #6495ED);
+    line-height: 1.6;
+}
+
+/* ========== CONTENEDOR PRINCIPAL CON GRID ========== */
+.contenedor-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    background:linear-gradient(135deg, #DC143C, #6495ED);
+    color: black;
+    display: grid;
+    grid-template-areas: 
+        "header"
+        "nav"
+        "main"
+        "aside"
+        "footer";
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.header { grid-area: header; }
+.nav { grid-area: nav; }
+.main { grid-area: main; }
+.aside { grid-area: aside; }
+.footer { grid-area: footer; }
+
+/* ========== ESTILOS DEL HEADER ========== */
+.header {
+    background: linear-gradient(135deg, pink, white);
+    color: #DC143C;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 20px;
+}
+.header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ========== MENÚ DE NAVEGACIÓN ========== */
+.nav {
+    background: linear-gradient(135deg, #00008B, #800080);
+    border-radius: 50px;
+    padding: 0.8rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 30px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+.nav a:hover {
+    background: linear-gradient(135deg, #00008B, #800080);
+}
+
+/* ========== SECCIÓN DESTACADA ========== */
+.destacado {
+    background: linear-gradient(135deg, pink, blue);
+    color: #E0FFFF;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.destacado h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #DC143C;
+}
+.btn {
+    background: #9370DB;
+    color: #2c3e2f;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: 0.3s;
+}
+.btn:hover {
+    background: linear-gradient(135deg, pink, blue);
+    color: #E0FFFF;
+}
+
+/* ========== PRODUCTOS CON FLEXBOX ========== */
+.productos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+}
+.producto-card {
+    background: linear-gradient(135deg, white, pink);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    flex: 1 1 250px;
+    transition: 0.3s;
+}
+.producto-card:hover {
+    transform: translateY(-5px);
+}
+.producto-img {
+    font-size: 3rem;
+    margin-bottom: 0.8rem;
+}
+.producto-card h3 {
+    color: #2c6e54;
+    margin-bottom: 0.5rem;
+}
+.producto-card p {
+    color: #b86f2c;
+    font-weight: bold;
+}
+
+/* ========== BARRA LATERAL ========== */
+.aside {
+    background: linear-gradient(135deg, #DC143C, blue);  
+    color: white;  
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+}
+.aside h3 {
+    color: white;
+    margin-bottom: 1rem;
+}
+.btn-small {
+    background: #9370DB;
+    color: white;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: #9370DB;
+    color: black;
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 20px;
+}
+
+/* ========== MEDIA QUERIES ========== */
+/* Tablet */
+@media screen and (min-width: 768px) {
+    .contenedor-grid {
+        grid-template-areas: 
+            "header header"
+            "nav nav"
+            "main aside"
+            "footer footer";
+        grid-template-columns: 2fr 1fr;
+        gap: 1.5rem;
+    }
+    .header h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Escritorio */
+@media screen and (min-width: 1024px) {
+    .contenedor-grid {
+        grid-template-areas: 
+            "header header header"
+            "nav main aside"
+            "footer footer footer";
+        grid-template-columns: 200px 2fr 280px;
+        gap: 1.5rem;
+        padding: 2rem;
+    }
+    .nav {
+        flex-direction: column;
+        border-radius: 20px;
+        align-items: stretch;
+    }
+    .nav a {
+        text-align: center;
+    }
+    .productos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
+
+/* Móviles pequeños */
+@media screen and (max-width: 480px) {
+    .contenedor-grid {
+        padding: 0.8rem;
+        gap: 0.8rem;
+    }
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    .destacado h2 {
+        font-size: 1.3rem;
+    }
+    .producto-card {
+        flex: 1 1 100%;
+    }
+}
+                        
+    </style>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="contenedor-grid">
+        <header class="header">
+            <h1>🫦 ARTESANÍAS LOVE PUSSY</h1>
+            <p>Sabor que ofrecemos en el paraiso</p>
+        </header>
+
+        <nav class="nav">
+            <a href="file:///D:/huidobro/602/DISE%C3%91O%20WEB/a%20entreagar%201parcial/Evaluacion%20Dise%C3%B1o%20WEB/practica_1_estructura_basica_de_pagina_web/miprimerapaginaweb.html">    👻 Bienvenida</a>
+            <a href="file:///D:/huidobro/602/DISE%C3%91O%20WEB/a%20entreagar%201parcial/Evaluacion%20Dise%C3%B1o%20WEB/Pr%C3%A1ctica%202%20Elementos%20b%C3%A1sicos%20de%20p%C3%A1gina%20web/Elementosdemipagina.html">🙈 Servicios</a>
+
+            <a href="file:///D:/huidobro/602/DISE%C3%91O%20WEB/a%20entreagar%201parcial/Evaluacion%20Dise%C3%B1o%20WEB/Pr%C3%A1ctica%203%20Estilos%20b%C3%A1sicos/estilos.html">😈 Habitaciones</a>
+            <a href="https://www.starbucks.com.mx/menu">🍷 Bebidas</a>
+            <a href="https://lacasadetono.mx/">🍔 Comida</a>
+        </nav>
+
+        <main class="main">
+            <section class="destacado">
+                <h2>Hotel artesanal LOVE PUSSY</h2>
+                <p>Elaborado residuos k se encuentran en las habitaciones y prendas exoticas para la ocasion deseada.</p>
+                <button class="btn"> <a href="https://www.prudence.com.mx/condon/chicle-valv/"> </button>
+            </section>
+
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <div class="producto-img">🍆</div>
+                    <h3>Pitochela</h3>
+                    <p>1LT-$120 MXN</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-img">👙</div>
+                    <h3>Lenceria Especial</h3>
+                    <p>3Pz-$220 MXN</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-img">👨‍👩‍👧‍👦</div>
+                    <h3>Pack ORGIAS</h3>
+                    <p>8Hrs - $380 MXN</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-img">👅</div>
+                    <h3>Putas en servicio</h3>
+                    <p>1Prs- $350 MXN</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-img">🍔 </div>
+                    <h3>Comida</h3>
+                    <p>Docena de flautas- $150 MXN</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-img">🛐</div>
+                    <h3>Condones</h3>
+                    <p>Caja 5Pz- $80 MXN</p>
+                </div>
+            </div>
+        </main>
+
+        <aside class="aside">
+            <h3>☯️ Promoción especial</h3>
+            <p>1LT de cereveza y habitacion deluxe a un precio  de $250 MXN</p>
+            <p>Válido hasta fin de mes.</p>
+            <button class="btn-small">Aprovechar oferta</button>
+        </aside>
+
+        <footer class="footer">
+            <p>© 2026 Artesanías LOVE PUSSY - Chimalhuacán, Estado de México</p>
+            <p>📱 Síguenos: Facebook | Instagram | WhatsApp</p>
+        </footer>
+    </div>
+</body>
+</html>
